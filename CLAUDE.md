@@ -26,7 +26,7 @@ File-based routing under `src/routes/`:
 
 | Route | Purpose |
 |---|---|
-| `/` | Home; features the newest non-archived project that has a cover image |
+| `/` | Home; shows the project flagged `featured` in the admin (at most one), falling back to the newest non-archived one. Either needs a cover image |
 | `/projects`, `/projects/[id]` | Project list/detail, loaded from the `projects` table |
 | `/blog`, `/blog/[slug]` | Blog list/detail, loaded from the `posts` table (only `status: 'published'` is public) |
 | `/contact` | Contact form → `messages` table, Turnstile + honeypot + per-IP rate limiting |

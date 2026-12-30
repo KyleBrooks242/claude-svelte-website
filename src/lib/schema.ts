@@ -39,6 +39,8 @@ export const projects = pgTable('projects', {
 	github: text('github'),
 	demo: text('demo'),
 	status: text('status', { enum: ['live', 'wip', 'archived', 'complete'] }).notNull().default('wip'),
+	// Shown on the home page. At most one row is true; the admin actions clear the others.
+	featured: boolean('featured').notNull().default(false),
 	createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
 	updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
 });

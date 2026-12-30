@@ -1,6 +1,6 @@
 import { db } from '$lib/db';
 import { projectImages, projects } from '$lib/schema';
-import { and, asc, eq, max } from 'drizzle-orm';
+import { and, asc, eq, max, ne } from 'drizzle-orm';
 import { error, fail, redirect } from '@sveltejs/kit';
 import { revalidateCachedPages, revalidatePath } from '$lib/cache';
 import type { Actions, PageServerLoad } from './$types';
@@ -35,19 +35,33 @@ export const actions: Actions = {
 		const github = (data.get('github') as string)?.trim() || null;
 		const demo = (data.get('demo') as string)?.trim() || null;
 		const status = ((data.get('status') as string) ?? 'wip') as 'live' | 'wip' | 'archived' | 'complete';
+		const featured = data.get('featured') === 'on';
 
 		const errors: Record<string, string> = {};
 		if (!title) errors.title = 'Title is required';
 		if (Object.keys(errors).length) {
-			return fail(422, { errors, kind, title, description, tagsRaw, github, demo, status });
+			return fail(422, { errors, kind, title, description, tagsRaw, github, demo, status, featured });
 		}
 
 		const tags = tagsRaw ? tagsRaw.split(',').map((t) => t.trim()).filter(Boolean) : [];
 
-		await db
+		const updateProject = db
 			.update(projects)
-			.set({ kind, title, description, tags, github, demo, status, updatedAt: new Date() })
+			.set({ kind, title, description, tags, github, demo, status, featured, updatedAt: new Date() })
 			.where(eq(projects.id, params.id));
+
+		if (featured) {
+			// Only one project is featured at a time; batch runs both in one transaction.
+			await db.batch([
+				db
+					.update(projects)
+					.set({ featured: false })
+					.where(and(eq(projects.featured, true), ne(projects.id, params.id))),
+				updateProject,
+			]);
+		} else {
+			await updateProject;
+		}
 
 		await revalidateCachedPages(url.origin, fetch);
 

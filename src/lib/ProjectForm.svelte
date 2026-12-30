@@ -7,6 +7,7 @@
 		github?: string;
 		demo?: string;
 		status?: 'live' | 'wip' | 'archived' | 'complete';
+		featured?: boolean;
 		errors?: Record<string, string>;
 	}
 
@@ -18,6 +19,7 @@
 		github = $bindable(''),
 		demo = $bindable(''),
 		status = $bindable<'live' | 'wip' | 'archived' | 'complete'>('wip'),
+		featured = $bindable(false),
 		errors = {},
 	}: Props = $props();
 
@@ -95,6 +97,23 @@
 				<option value="wip">WIP</option>
 			{/if}
 		</select>
+	</div>
+
+	<div class="form-group">
+		<label for="featured" style="display:flex;align-items:center;gap:0.6rem;cursor:pointer;">
+			<input
+				id="featured"
+				name="featured"
+				type="checkbox"
+				bind:checked={featured}
+				aria-describedby="featured-help"
+				style="width:1.1rem;height:1.1rem;padding:0;accent-color:var(--accent);cursor:pointer;"
+			/>
+			Feature on home page
+		</label>
+		<p id="featured-help" style="color:var(--text-muted);font-size:0.8rem;">
+			Replaces the current featured project. Needs a cover photo to appear.
+		</p>
 	</div>
 
 </div>

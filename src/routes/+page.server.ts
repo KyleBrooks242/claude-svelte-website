@@ -1,15 +1,16 @@
 import { db } from '$lib/db';
 import { projectImages, projects } from '$lib/schema';
-import { and, desc, eq, ne } from 'drizzle-orm';
+import { and, desc, eq, ne, or } from 'drizzle-orm';
 import { isrConfig } from '$lib/cache';
 import type { PageServerLoad } from './$types';
 
 export const config = isrConfig;
 
 /**
- * The featured project is the newest non-archived one with a cover image
- * (position 0). The inner join drops projects without a cover, since the home
- * page treatment is built around the photo.
+ * Shows the project marked "Feature on home page" in the admin, falling back to
+ * the newest non-archived one. The inner join drops projects without a cover
+ * image (position 0), since the home page treatment is built around the photo,
+ * so a featured project with no cover also falls back.
  */
 export const load: PageServerLoad = async () => {
 	const [featuredProject] = await db
@@ -25,8 +26,8 @@ export const load: PageServerLoad = async () => {
 			projectImages,
 			and(eq(projectImages.projectId, projects.id), eq(projectImages.position, 0)),
 		)
-		.where(ne(projects.status, 'archived'))
-		.orderBy(desc(projects.createdAt))
+		.where(or(eq(projects.featured, true), ne(projects.status, 'archived')))
+		.orderBy(desc(projects.featured), desc(projects.createdAt))
 		.limit(1);
 
 	return { featuredProject: featuredProject ?? null };
