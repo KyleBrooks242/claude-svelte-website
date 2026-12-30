@@ -47,11 +47,11 @@
 		<!-- Hero -->
 		<section style="padding: 0 0 4rem;">
 			<p class="section-tag">Introduction</p>
-			<h1 style="font-size: clamp(2rem, 5vw, 3.2rem); margin-bottom: 1rem;">
-				I'm Kyle-<br>Software Engineer and Amateur Woodworker
+			<h1 style="font-size: clamp(1.65rem, 4vw, 2.25rem); max-width: 560px; margin-bottom: 1rem; text-wrap: balance;">
+				Hello and welcome!
 			</h1>
-			<p style="font-size: 1.1rem; color: var(--text-muted); max-width: 520px; margin-bottom: 2rem;">
-				I build fast, reliable software by day and make slow, not so reliable improvements to my home on weekends
+			<p style="font-size: 1.05rem; color: var(--text-muted); max-width: 520px; margin-bottom: 2rem;">
+				I created this page to showcase some of the various software and woodworking projects I've completed so far and inspire me to keep building.
 			</p>
 			<div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
 				<a href="/projects" class="btn">View Projects</a>
