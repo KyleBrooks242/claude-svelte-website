@@ -73,6 +73,8 @@ export const actions: Actions = {
 		});
 
 		await revalidatePath(url.origin, `/projects/${params.id}`, fetch);
+		// The cover image may have changed, and home's featured project shows it.
+		await revalidatePath(url.origin, '/', fetch);
 	},
 
 	updateCaption: async ({ request, params, fetch, url }) => {
@@ -113,6 +115,8 @@ export const actions: Actions = {
 		await db.update(projectImages).set({ position: 0 }).where(eq(projectImages.id, target.id));
 
 		await revalidatePath(url.origin, `/projects/${params.id}`, fetch);
+		// The cover image may have changed, and home's featured project shows it.
+		await revalidatePath(url.origin, '/', fetch);
 	},
 
 	removeImage: async ({ request, params, fetch, url }) => {
@@ -125,6 +129,8 @@ export const actions: Actions = {
 			.where(and(eq(projectImages.id, imageId), eq(projectImages.projectId, params.id)));
 
 		await revalidatePath(url.origin, `/projects/${params.id}`, fetch);
+		// The cover image may have changed, and home's featured project shows it.
+		await revalidatePath(url.origin, '/', fetch);
 	},
 
 	delete: async ({ params, fetch, url }) => {

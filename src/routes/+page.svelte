@@ -1,5 +1,10 @@
 <script lang="ts">
+	import type { PageData } from './$types';
+	import ImageWithSkeleton from '$lib/ImageWithSkeleton.svelte';
 	import IconArrowRight from '~icons/teenyicons/arrow-right-outline';
+
+	let { data }: { data: PageData } = $props();
+	const featured = $derived(data.featuredProject);
 
 	const skills =
 	[
@@ -56,6 +61,36 @@
 
 		<hr class="divider" />
 		
+		<!-- Featured project -->
+		{#if featured}
+			<section>
+				<p class="section-tag">Featured project</p>
+				<a href="/projects/{featured.id}" class="featured-link">
+					<article class="card featured-card">
+						<div class="featured-image">
+							<ImageWithSkeleton src={featured.coverImage} alt={featured.title} width={900} />
+						</div>
+						<div class="featured-body">
+							<h2 class="featured-title">{featured.title}</h2>
+							{#if featured.description}
+								<p class="featured-desc">{featured.description}</p>
+							{/if}
+							{#if featured.tags.length > 0}
+								<div class="featured-tags">
+									{#each featured.tags as tag}
+										<span class="badge">{tag}</span>
+									{/each}
+								</div>
+							{/if}
+							<span class="featured-cta">View project <span class="arrow"><IconArrowRight width="0.85em" height="0.85em" /></span></span>
+						</div>
+					</article>
+				</a>
+			</section>
+
+			<hr class="divider" />
+		{/if}
+
 		<!-- Recent posts teaser -->
 		<section>
 			<p class="section-tag">Writing</p>
@@ -102,6 +137,88 @@
 </main>
 
 <style>
+	.featured-link {
+		display: block;
+		margin-top: 1rem;
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.featured-link:focus-visible {
+		border-radius: var(--radius);
+	}
+
+	.featured-card {
+		display: grid;
+		grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+		padding: 0;
+		overflow: hidden;
+	}
+
+	.featured-image {
+		min-height: 300px;
+	}
+
+	.featured-body {
+		display: flex;
+		flex-direction: column;
+		padding: 1.5rem;
+	}
+
+	.featured-title {
+		font-size: 1.4rem;
+		margin-bottom: 0.75rem;
+	}
+
+	.featured-desc {
+		color: var(--text-muted);
+		font-size: 0.95rem;
+		margin-bottom: 1.25rem;
+		display: -webkit-box;
+		-webkit-line-clamp: 5;
+		line-clamp: 5;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+	}
+
+	.featured-tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
+		margin-bottom: 1.25rem;
+	}
+
+	.featured-cta {
+		display: flex;
+		align-items: center;
+		gap: 0.3rem;
+		margin-top: auto;
+		font-size: 0.9rem;
+		font-weight: 500;
+		color: var(--accent);
+	}
+
+	.featured-cta .arrow {
+		display: inline-flex;
+		transition: transform 0.2s;
+	}
+
+	.featured-link:hover .arrow,
+	.featured-link:focus-visible .arrow {
+		transform: translateX(3px);
+	}
+
+	@media (max-width: 640px) {
+		.featured-card {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.featured-image {
+			min-height: 0;
+			aspect-ratio: 16 / 10;
+		}
+	}
+
 	.skill-marquee {
 		overflow: hidden;
 		mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
