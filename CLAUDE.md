@@ -26,7 +26,7 @@ File-based routing under `src/routes/`:
 
 | Route | Purpose |
 |---|---|
-| `/` | Home; shows the project flagged `featured` in the admin (at most one), falling back to the newest non-archived one. Either needs a cover image |
+| `/` | Home; short intro, the latest published post, the featured project, the three newest woodworking projects with a cover image (never repeating the featured one), and the skills marquee. Featured is the project flagged `featured` in the admin (at most one), falling back to the newest non-archived one. Either needs a cover image |
 | `/projects`, `/projects/[id]` | Project list/detail, loaded from the `projects` table |
 | `/blog`, `/blog/[slug]` | Blog list/detail, loaded from the `posts` table (only `status: 'published'` is public) |
 | `/contact` | Contact form → `messages` table, Turnstile + honeypot + per-IP rate limiting |
