@@ -74,7 +74,7 @@
 
 		<hr class="divider" />
 
-		<div class="prose" style="max-width:65ch;">
+		<div class="prose">
 			<!-- eslint-disable-next-line svelte/no-at-html-tags -->
 			{@html html}
 		</div>

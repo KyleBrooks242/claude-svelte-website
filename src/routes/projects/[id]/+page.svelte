@@ -69,7 +69,7 @@
 
 		<hr class="divider" />
 
-		<div class="prose" style="margin:2rem 0;max-width:65ch;">
+		<div class="prose" style="margin:2rem 0;">
 			<!-- eslint-disable-next-line svelte/no-at-html-tags -->
 			{@html descriptionHtml}
 		</div>
@@ -201,7 +201,6 @@
 	.carousel-viewport {
 		position: relative;
 		width: 100%;
-		max-width: 720px;
 	}
 
 	.carousel-tile {

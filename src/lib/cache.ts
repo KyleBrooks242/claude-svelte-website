@@ -6,7 +6,7 @@ import type { Config } from '@sveltejs/adapter-vercel';
 
 /**
  * Shared ISR config for public, DB-backed, read-heavy routes (blog list/post,
- * projects list/detail). `expiration` is a ceiling, not the primary freshness
+ * projects list/detail, and home's featured project). `expiration` is a ceiling, not the primary freshness
  * mechanism — the admin "Clear cache" button (revalidateCachedPages, below)
  * is what makes edits show up promptly; expiration just bounds staleness if
  * that's ever skipped.
@@ -52,6 +52,7 @@ export async function revalidateCachedPages(
 	]);
 
 	const paths = [
+		'/',
 		'/blog',
 		'/projects',
 		...publishedPosts.map((p) => `/blog/${p.slug}`),

@@ -49,6 +49,9 @@
 								>
 									{project.status}
 								</span>
+								{#if project.featured}
+									<span class="badge" style="color:var(--accent);">Featured</span>
+								{/if}
 							</div>
 							<p style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{project.title}</p>
 						</div>
